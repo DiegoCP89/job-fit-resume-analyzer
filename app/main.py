@@ -59,30 +59,6 @@ def analyze():
 
     recommendations = generate_recommendations(missing_words)
 
-    print("\nMatched words:")
-    print(matched_words)
-
-    print("\nMissing words:")
-    print(missing_words)
-
-    print("\nMatch score:")
-    print(f"{match_score:.2f}%")
-
-    print("\nResume filename:")
-    print(resume.filename)
-
-    print("\nResume content type:")
-    print(resume.content_type)
-
-    print("\nOriginal job description:")
-    print(job_description)
-
-    print("\nNormalized job description:")
-    print(normalized_job_description)
-
-    print("\nNormalized resume text:")
-    print(normalized_resume_text)
-
     return render_template(
     "result.html",
     matched_words=sorted(matched_words),
