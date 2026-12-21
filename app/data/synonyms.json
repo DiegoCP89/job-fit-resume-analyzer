@@ -1,0 +1,10 @@
+{
+  "js": "javascript",
+  "py": "python",
+  "ai": "artificial_intelligence",
+  "ml": "machine_learning",
+  "postgres": "postgresql",
+  "node": "nodejs",
+  "node.js": "nodejs",
+  "reactjs": "react"
+}

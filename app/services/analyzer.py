@@ -1,16 +1,24 @@
-from services.stop_words import remove_stop_words
-from services.synonyms import replace_synonyms
-from services.phrases import replace_phrases;
+from app.services.stop_words import remove_stop_words
+from app.services.synonyms import replace_synonyms
+from app.services.phrases import replace_phrases
 
-def analyze_resume(resume_text, job_description):
+
+def analyze_resume(resume_text, job_description, repository):
     """
-    Compare the resume with the job description using keyword matching.
+    Compare a resume with a job description using keyword matching.
+
+    Both texts are expected to be already normalized.
+
+    Args:
+        resume_text: Text extracted from the resume.
+        job_description: Text of the job description.
+        repository: Provides the canonical form of each word (synonyms).
 
     Returns:
         tuple:
-            matched_words: keywords found in both texts.
-            missing_words: keywords required by the job but not found in the resume.
-            match_score: compatibility percentage.
+            matched_words: Job keywords found in the resume.
+            missing_words: Job keywords not found in the resume.
+            match_score: Percentage of job keywords found in the resume.
     """
     resume_text = replace_phrases(resume_text)
     job_description = replace_phrases(job_description)
@@ -18,8 +26,8 @@ def analyze_resume(resume_text, job_description):
     resume_words = set(resume_text.split())
     job_words = set(job_description.split())
 
-    resume_words = replace_synonyms(resume_words)
-    job_words = replace_synonyms(job_words)
+    resume_words = replace_synonyms(resume_words, repository)
+    job_words = replace_synonyms(job_words, repository)
 
     resume_words = remove_stop_words(resume_words)
     job_words = remove_stop_words(job_words)
