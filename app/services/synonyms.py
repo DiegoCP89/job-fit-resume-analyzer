@@ -1,16 +1,7 @@
-SYNONYMS = {
-    "js": "javascript",
-    "py": "python",
-    "ai": "artificial intelligence",
-    "ml": "machine learning",
-}
-
-
-def replace_synonyms(words):
+def replace_synonyms(words, repository):
     normalized_words = set()
 
     for word in words:
-        normalized_words.add(SYNONYMS.get(word, word))
+        normalized_words.add(repository.get_synonym(word))
 
     return normalized_words
-

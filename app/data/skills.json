@@ -1,0 +1,56 @@
+{
+  "python": {
+    "category": "Backend"
+  },
+  "flask": {
+    "category": "Backend"
+  },
+  "django": {
+    "category": "Backend"
+  },
+  "fastapi": {
+    "category": "Backend"
+  },
+  "javascript": {
+    "category": "Frontend"
+  },
+  "typescript": {
+    "category": "Frontend"
+  },
+  "react": {
+    "category": "Frontend"
+  },
+  "html": {
+    "category": "Frontend"
+  },
+  "css": {
+    "category": "Frontend"
+  },
+  "docker": {
+    "category": "DevOps"
+  },
+  "kubernetes": {
+    "category": "DevOps"
+  },
+  "postgresql": {
+    "category": "Database"
+  },
+  "mysql": {
+    "category": "Database"
+  },
+  "sql": {
+    "category": "Database"
+  },
+  "machine_learning": {
+    "category": "Artificial Intelligence"
+  },
+  "artificial_intelligence": {
+    "category": "Artificial Intelligence"
+  },
+  "git": {
+    "category": "Version Control"
+  },
+  "github": {
+    "category": "Version Control"
+  }
+}
