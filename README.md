@@ -1,5 +1,7 @@
 # Job Fit Resume Analyzer
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 A web application that helps job seekers see how well their resume matches a job description.
 
 Upload a resume in PDF format, paste a job description, and get a compatibility score with the matched and missing words.
@@ -52,3 +54,9 @@ Open http://127.0.0.1:5000 in your browser.
 - Does not read scanned (image-only) PDFs.
 
 Planned work is tracked in the [project board](https://github.com/users/DiegoCP89/projects/15).
+
+## License
+
+The source code in this repository is licensed under the [MIT License](LICENSE).
+
+It depends on [PyMuPDF](https://pymupdf.readthedocs.io/), which is available under the AGPL 3.0 or a commercial license. Check its terms before distributing or hosting this application.
