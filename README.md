@@ -46,6 +46,26 @@ flask --app app.main run
 
 Open http://127.0.0.1:5000 in your browser.
 
+## Development
+
+Install the development tools and enable the Git hooks:
+
+```bash
+python -m pip install -r requirements-dev.txt
+pre-commit install
+```
+
+Run the quality checks:
+
+```bash
+ruff check .
+ruff format --check .
+mypy app
+pytest
+```
+
+The pre-commit hooks run Ruff and mypy on every commit. Keep the virtual environment activated when committing.
+
 ## Known Limitations
 
 - Compares individual words, not actual skills, so scores can be misleading.
