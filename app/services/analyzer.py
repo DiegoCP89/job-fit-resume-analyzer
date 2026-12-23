@@ -1,6 +1,6 @@
+from app.services.phrases import replace_phrases
 from app.services.stop_words import remove_stop_words
 from app.services.synonyms import replace_synonyms
-from app.services.phrases import replace_phrases
 
 
 def analyze_resume(resume_text, job_description, repository):

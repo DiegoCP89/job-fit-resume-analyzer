@@ -4,13 +4,10 @@ import pymupdf
 
 
 def extract_text_from_pdf(resume):
-    document = pymupdf.open(stream=resume.read(), filetype="pdf")
+    with pymupdf.open(stream=resume.read(), filetype="pdf") as document:
+        text = ""
 
-    text = ""
-
-    for page in document:
-        text += cast(str, page.get_text("text"))
-
-    document.close()
+        for page in document.pages():
+            text += cast(str, page.get_text("text"))
 
     return text

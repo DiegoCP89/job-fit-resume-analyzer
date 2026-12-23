@@ -1,18 +1,19 @@
 from flask import Flask, render_template, request
+
 from app.repositories.skill_repository import SkillRepository
 from app.services.analyzer import analyze_resume
-from app.services.pdf_extractor import extract_text_from_pdf
-from app.services.text_processor import normalize_text
 from app.services.feedback import (
     generate_feedback,
-    get_score_class,
     generate_recommendations,
+    get_score_class,
 )
-
+from app.services.pdf_extractor import extract_text_from_pdf
+from app.services.text_processor import normalize_text
 
 app = Flask(__name__)
 
 skill_repository = SkillRepository()
+
 
 def allowed_file(filename):
     return "." in filename and filename.rsplit(".", 1)[1].lower() == "pdf"
@@ -48,9 +49,7 @@ def analyze():
     normalized_job_description = normalize_text(job_description)
 
     matched_words, missing_words, match_score = analyze_resume(
-        normalized_resume_text,
-        normalized_job_description,
-        skill_repository
+        normalized_resume_text, normalized_job_description, skill_repository
     )
 
     feedback_title, feedback_message = generate_feedback(match_score)
@@ -60,12 +59,12 @@ def analyze():
     recommendations = generate_recommendations(missing_words)
 
     return render_template(
-    "result.html",
-    matched_words=sorted(matched_words),
-    missing_words=sorted(missing_words),
-    recommendations=recommendations,
-    match_score=match_score,
-    score_class=score_class,
-    feedback_title=feedback_title,
-    feedback_message=feedback_message,
-)
+        "result.html",
+        matched_words=sorted(matched_words),
+        missing_words=sorted(missing_words),
+        recommendations=recommendations,
+        match_score=match_score,
+        score_class=score_class,
+        feedback_title=feedback_title,
+        feedback_message=feedback_message,
+    )
