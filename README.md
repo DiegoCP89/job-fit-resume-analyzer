@@ -1,5 +1,6 @@
 # Job Fit Resume Analyzer
 
+[![CI](https://github.com/DiegoCP89/job-fit-resume-analyzer/actions/workflows/ci.yml/badge.svg)](https://github.com/DiegoCP89/job-fit-resume-analyzer/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 A web application that helps job seekers see how well their resume matches a job description.

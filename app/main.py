@@ -68,3 +68,8 @@ def analyze():
         feedback_title=feedback_title,
         feedback_message=feedback_message,
     )
+
+
+@app.route("/health")
+def health():
+    return {"status": "ok"}
